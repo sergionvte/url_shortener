@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Shorten a URL{% endblock title %}
+{% block nav_extra %}
+    <a href="{% url 'index' %}" class="nav-link">All links</a>
+{% endblock nav_extra %}
+{% block content %}
+    <div class="page-head">
+        <h1>Shorten a URL</h1>
+    </div>
+
+    <form method="post" class="tag tag--form" novalidate>
+        {% csrf_token %}
+        <div class="tag__body">
+            {% if form.non_field_errors %}
+                <div class="form-error" role="alert">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <div class="field">
+                <label for="{{ form.original_url.id_for_label }}">Long URL</label>
+                <input type="url"
+                       name="{{ form.original_url.html_name }}"
+                       id="{{ form.original_url.id_for_label }}"
+                       value="{{ form.original_url.value|default_if_none:'' }}"
+                       placeholder="https://example.com/a/very/long/path"
+                       maxlength="2048"
+                       required
+                       {% if form.original_url.errors %}aria-invalid="true" aria-describedby="url-error"{% endif %}>
+                {% if form.original_url.errors %}
+                    <p class="field__error" id="url-error">{{ form.original_url.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+            <div class="field">
+                <label for="{{ form.alias.id_for_label }}">Alias</label>
+                <input type="text"
+                       name="{{ form.alias.html_name }}"
+                       id="{{ form.alias.id_for_label }}"
+                       value="{{ form.alias.value|default_if_none:'' }}"
+                       maxlength="30"
+                       required
+                       aria-describedby="alias-help{% if form.alias.errors %} alias-error{% endif %}"
+                       {% if form.alias.errors %}aria-invalid="true"{% endif %}>
+                <p class="field__help" id="alias-help">A name to recognise this link in your list.</p>
+                {% if form.alias.errors %}
+                    <p class="field__error" id="alias-error">{{ form.alias.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+            <button type="submit" class="button button--primary">Shorten URL</button>
+        </div>
+    </form>
+{% endblock content %}

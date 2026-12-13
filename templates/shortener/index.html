@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load qr_code %}
+{% block title %}Your links{% endblock title %}
+{% block content %}
+    <div class="page-head">
+        <div>
+            <h1>Your links</h1>
+            <p class="page-head__sub">{{ links|length }} link{{ links|length|pluralize }}</p>
+        </div>
+        <a href="{% url 'new-link' %}" class="button button--primary">Shorten a URL</a>
+    </div>
+
+    {% if links %}
+        <ul class="tags">
+            {% for link in links %}
+                <li class="tag">
+                    <div class="tag__body">
+                        <p class="tag__alias">{{ link.alias }}</p>
+                        <div class="tag__short">
+                            <a href="{{ link.short_url }}" target="_blank" rel="noopener">{{ link.short_url }}</a>
+                            <button type="button" class="button button--ghost" data-copy="{{ link.short_url }}" aria-live="polite">Copy</button>
+                        </div>
+                        <p class="tag__dest" title="{{ link.original_url }}">Opens {{ link.original_url }}</p>
+                        <ul class="tag__meta">
+                            <li><strong>{{ link.clicks }}</strong> click{{ link.clicks|pluralize }}</li>
+                            <li>
+                                {% if link.last_clicked_at %}
+                                    Last click {{ link.last_clicked_at|timesince }} ago
+                                {% else %}
+                                    Not clicked yet
+                                {% endif %}
+                            </li>
+                            <li>Created {{ link.created_at|date:"j M Y" }}</li>
+                        </ul>
+                    </div>
+                    <figure class="tag__stub">
+                        {% qr_from_text link.short_url size="S" %}
+                        <figcaption>Scan to open</figcaption>
+                    </figure>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <div class="empty">
+            <p>You have no links yet. Paste a long URL and get a short one you can share or scan.</p>
+            <a href="{% url 'new-link' %}" class="button button--primary">Shorten your first URL</a>
+        </div>
+    {% endif %}
+{% endblock content %}
+{% block scripts %}
+    <script>
+        document.addEventListener("click", async (event) => {
+            const button = event.target.closest("[data-copy]");
+            if (!button) return;
+            try {
+                await navigator.clipboard.writeText(button.dataset.copy);
+                button.textContent = "Copied";
+            } catch {
+                button.textContent = "Copy failed";
+            }
+            setTimeout(() => { button.textContent = "Copy"; }, 1600);
+        });
+    </script>
+{% endblock scripts %}

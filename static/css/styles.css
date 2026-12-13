@@ -1,0 +1,378 @@
+:root {
+  --paper: #e8edf2;
+  --ink: #14213d;
+  --ink-soft: #5a6b86;
+  --tag: #ffffff;
+  --perforation: #b8c3d3;
+  --signal: #ffc83d;
+  --signal-strong: #f5b700;
+  --danger: #b3261e;
+
+  --radius: 14px;
+  --border: 2px solid var(--ink);
+  --notch: 22px;
+
+  --font: "Bricolage Grotesque", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  font-optical-sizing: auto;
+}
+
+h1,
+p,
+figure {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Header */
+
+.site-header,
+.page {
+  width: min(100% - 2.5rem, 58rem);
+  margin-inline: auto;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.5rem;
+}
+
+.wordmark {
+  font-size: 1.25rem;
+  font-weight: 800;
+  font-stretch: 75%;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.nav-link {
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+
+/* Page heading */
+
+.page {
+  padding-bottom: 4rem;
+}
+
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-block: 1.5rem 2rem;
+}
+
+.page-head h1 {
+  font-size: clamp(2.75rem, 8vw, 4.75rem);
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+}
+
+.page-head__sub {
+  margin-top: 0.5rem;
+  color: var(--ink-soft);
+}
+
+/* Buttons */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--border);
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.button--primary {
+  padding: 0.7rem 1.4rem;
+  background: var(--signal);
+  color: var(--ink);
+}
+
+.button--primary:hover {
+  background: var(--signal-strong);
+}
+
+.button--ghost {
+  padding: 0.2rem 0.85rem;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.875rem;
+  min-width: 5.5rem;
+}
+
+.button--ghost:hover {
+  background: var(--paper);
+}
+
+/* Link tags */
+
+.tags {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  background: var(--tag);
+  border: var(--border);
+  border-radius: var(--radius);
+}
+
+.tag__body {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 1.5rem 1.75rem;
+}
+
+.tag__alias {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.tag__short {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.tag__short a {
+  font-size: clamp(1.3rem, 3.5vw, 1.75rem);
+  font-weight: 800;
+  font-stretch: 85%;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+  overflow-wrap: anywhere;
+}
+
+.tag__dest {
+  overflow: hidden;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.tag__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+}
+
+/* The stub: perforated edge with notches, holding the QR code */
+
+.tag__stub {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 0.35rem;
+  padding: 1.25rem 1.5rem;
+  border-left: 2px dashed var(--perforation);
+}
+
+.tag__stub::before,
+.tag__stub::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--notch) / -2 - 1px);
+  width: var(--notch);
+  height: var(--notch);
+  background: var(--paper);
+  border: var(--border);
+  border-radius: 50%;
+}
+
+.tag__stub::before {
+  top: calc(var(--notch) / -2 - 1px);
+  clip-path: inset(50% 0 0 0);
+}
+
+.tag__stub::after {
+  bottom: calc(var(--notch) / -2 - 1px);
+  clip-path: inset(0 0 50% 0);
+}
+
+.tag__stub svg {
+  display: block;
+  width: 96px;
+  height: auto;
+}
+
+.tag__stub figcaption {
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+}
+
+/* Empty state */
+
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  max-width: 36rem;
+  padding: 2rem;
+  border: 2px dashed var(--perforation);
+  border-radius: var(--radius);
+}
+
+/* Form */
+
+.tag--form {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 36rem;
+}
+
+.tag--form .tag__body {
+  gap: 1.5rem;
+  padding: 2rem 1.75rem;
+}
+
+.tag--form .button--primary {
+  justify-self: start;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.field label {
+  font-weight: 700;
+}
+
+.field input {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: var(--border);
+  border-radius: 10px;
+  background: var(--tag);
+  color: var(--ink);
+  font: inherit;
+}
+
+.field input::placeholder {
+  color: var(--ink-soft);
+  opacity: 0.7;
+}
+
+.field input:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--signal);
+}
+
+.field input[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.field__help {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+.field__error,
+.form-error {
+  color: var(--danger);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.form-error ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Small screens: the stub moves below, the perforation turns horizontal */
+
+@media (max-width: 560px) {
+  .tag {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tag__body {
+    padding: 1.25rem;
+  }
+
+  .tag__stub {
+    grid-auto-flow: column;
+    justify-content: start;
+    gap: 1rem;
+    border-left: 0;
+    border-top: 2px dashed var(--perforation);
+  }
+
+  .tag__stub::before,
+  .tag__stub::after {
+    top: calc(var(--notch) / -2 - 1px);
+    bottom: auto;
+  }
+
+  .tag__stub::before {
+    left: calc(var(--notch) / -2 - 1px);
+    clip-path: inset(0 0 0 50%);
+  }
+
+  .tag__stub::after {
+    left: auto;
+    right: calc(var(--notch) / -2 - 1px);
+    clip-path: inset(0 50% 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
