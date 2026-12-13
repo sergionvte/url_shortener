@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
     "django-qr-code>=5.0.0",
+    "gunicorn>=27.0.1",
 ]
 
 [project.scripts]
