@@ -60,12 +60,15 @@ The application is available at `http://127.0.0.1:8000/`.
 | `DEBUG`         | Enables debug mode when set to `True`. | `True`                |
 | `ALLOWED_HOSTS` | Comma-separated list of allowed hosts. | `127.0.0.1,localhost` |
 | `SITE_URL`      | Base URL used to build the short links. | `http://127.0.0.1:8000` |
+| `KEEP_ALIVE_URL` | Public URL to ping. Empty = `RENDER_EXTERNAL_URL`; neither = off. | `https://short.example.com` |
+| `KEEP_ALIVE_INTERVAL` | Seconds between pings (max 840). `0` turns it off. Default `600`. | `600` |
 
 ## Routes
 
 | Route        | Description                                          |
 | ------------ | ---------------------------------------------------- |
 | `/`          | Lists all links with their short URL and clicks.     |
+| `/health/live` | Health check; also the keep-alive target. Returns `ok`. |
 | `/new-link/` | Form to create a new link.                           |
 | `/<code>`    | Redirects to the original URL and records the click. |
 | `/admin/`    | Django admin panel.                                  |
@@ -79,6 +82,8 @@ The application is available at `http://127.0.0.1:8000/`.
 **Temporary redirect (302).** Links use a 302 redirect instead of a permanent 301. Browsers cache 301 redirects and stop contacting the server, which would prevent later clicks from being recorded.
 
 **Rate limiting.** Link creation is limited to 10 requests per minute per IP address. Redirects are not limited, so legitimate users who share an IP address are not affected. In production, the counters should be stored in a shared cache (such as Redis) so the limit applies across all worker processes.
+
+**Keep-alive on Render's free plan.** Render puts free web services to sleep after 15 minutes without incoming traffic, and the next visit waits for a cold start. `gunicorn.conf.py` starts one background thread in the gunicorn master that requests `/health/live` through the public URL (`RENDER_EXTERNAL_URL`, set by Render) every 10 minutes. It has to be the public URL: a request to localhost does not pass through Render's proxy and does not count as traffic. Locally and in tests there is no public URL, so it stays off.
 
 **Environment-based configuration.** The secret key, debug mode, and allowed hosts are read from environment variables, so no secrets are stored in the repository.
 
